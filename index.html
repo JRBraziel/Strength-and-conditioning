@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Strength &amp; Conditioning Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <div class="logo">S<em>&amp;</em>C <em>//</em> Assessment</div>
+  <div class="nav-pills">
+    <button class="nav-pill active" onclick="showPage('form-page',this)">Assessment Form</button>
+    <button class="nav-pill" onclick="showPage('report-page',this)">Report</button>
+  </div>
+  <button class="btn-primary" onclick="generateReport()">Generate Report &#8594;</button>
+</header>
+
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sb-section">
+      <div class="sb-label">Subjective</div>
+      <div class="sb-item active" onclick="goSec('sec-subj',this)"><div class="sb-dot"></div>Client Info</div>
+      <div class="sb-item" onclick="goSec('sec-goals',this)"><div class="sb-dot"></div>Goals &amp; History</div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">Skill / Screen</div>
+      <div class="sb-item" onclick="goSec('sec-screen',this)"><div class="sb-dot"></div>Movement Screen</div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">Strength</div>
+      <div class="sb-item" onclick="goSec('sec-imtp',this)"><div class="sb-dot"></div>IMTP</div>
+      <div class="sb-item" onclick="goSec('sec-grip',this)"><div class="sb-dot"></div>Grip Strength</div>
+      <div class="sb-item" onclick="goSec('sec-lifts',this)"><div class="sb-dot"></div>Barbell Lifts (1RM)</div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">Power</div>
+      <div class="sb-item" onclick="goSec('sec-cmj',this)"><div class="sb-dot"></div>CMJ</div>
+      <div class="sb-item" onclick="goSec('sec-dj',this)"><div class="sb-dot"></div>Drop Jump</div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">Speed</div>
+      <div class="sb-item" onclick="goSec('sec-speed',this)"><div class="sb-dot"></div>40-Yard Dash</div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">Hypertrophy</div>
+      <div class="sb-item" onclick="goSec('sec-bodycomp',this)"><div class="sb-dot"></div>Body Composition</div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">Endurance</div>
+      <div class="sb-item" onclick="goSec('sec-muscend',this)"><div class="sb-dot"></div>Muscular Endurance</div>
+      <div class="sb-item" onclick="goSec('sec-anaerobic',this)"><div class="sb-dot"></div>Anaerobic (Bosco)</div>
+      <div class="sb-item" onclick="goSec('sec-aerobic',this)"><div class="sb-dot"></div>Aerobic (Cooper)</div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">Plan</div>
+      <div class="sb-item" onclick="goSec('sec-plan',this)"><div class="sb-dot"></div>Assessment &amp; Plan</div>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- ══ FORM PAGE ══ -->
+    <div class="page active" id="form-page">
+    <div class="form-page">
+
+      <!-- 01 CLIENT INFO -->
+      <div class="sec-block" id="sec-subj">
+        <div class="sec-hdr"><div class="sec-num">01</div><div><div class="sec-title">CLIENT INFORMATION</div><div class="sec-sub">Subjective — Demographics</div></div></div>
+        <div class="g2">
+          <div class="fgrp"><label class="flabel">Client Name</label><input type="text" id="client-name" placeholder="Full name"/></div>
+          <div class="fgrp"><label class="flabel">Date of Assessment</label><input type="text" id="assess-date" placeholder="MM/DD/YYYY"/></div>
+          <div class="fgrp"><label class="flabel">Age</label><input type="number" id="client-age" placeholder="Years" min="10" max="80"/></div>
+          <div class="fgrp">
+            <label class="flabel">Sex</label>
+            <div class="rbgroup" id="sex-group">
+              <div class="rb sel" onclick="selRb('sex-group','client-sex',this,'male')">Male</div>
+              <div class="rb" onclick="selRb('sex-group','client-sex',this,'female')">Female</div>
+            </div>
+            <input type="hidden" id="client-sex" value="male"/>
+          </div>
+          <div class="fgrp"><label class="flabel">Body Mass (lbs)</label><input type="number" id="body-mass" placeholder="lbs" step="0.1"/></div>
+          <div class="fgrp"><label class="flabel">Height (in)</label><input type="number" id="height" placeholder="inches" step="0.5"/></div>
+          <div class="fgrp"><label class="flabel">Sport / Activity</label><input type="text" id="sport" placeholder="e.g. Football, General Fitness"/></div>
+          <div class="fgrp">
+            <label class="flabel">Experience Level</label>
+            <select id="exp-level">
+              <option value="">Select...</option>
+              <option>Untrained / Recreational</option>
+              <option>Recreational Athlete</option>
+              <option>Trained Collegiate</option>
+              <option>Elite / Professional</option>
+              <option>Top-Level Sprinter / Jumper</option>
+            </select>
+          </div>
+        </div>
+        <div class="fgrp"><label class="flabel">What are you looking for in an exercise routine and in a trainer?</label><textarea id="looking-for" placeholder="Client's expectations..."></textarea></div>
+        <div class="fgrp"><label class="flabel">Current Exercise Routine</label><textarea id="current-routine" placeholder="Frequency, type, intensity, duration..."></textarea></div>
+      </div>
+
+      <!-- 02 HISTORY & GOALS -->
+      <div class="sec-block" id="sec-goals">
+        <div class="sec-hdr"><div class="sec-num">02</div><div><div class="sec-title">HISTORY &amp; GOALS</div><div class="sec-sub">Subjective — Medical, Lifestyle &amp; Objectives</div></div></div>
+        <div class="fgrp"><label class="flabel">Nutrition &amp; Supplements</label><textarea id="nutrition" placeholder="Diet quality, supplements, hydration..."></textarea></div>
+        <div class="fgrp"><label class="flabel">Daily Routine (Work, Hobbies, etc.)</label><textarea id="daily-routine" placeholder="Sedentary job, active job, sleep quality..."></textarea></div>
+        <div class="fgrp"><label class="flabel">Past Medical History (Orthopedic Injuries, Comorbidities)</label><textarea id="medical-hx" placeholder="Previous injuries, surgeries, chronic conditions..."></textarea></div>
+        <div class="fgrp"><label class="flabel">Goals</label><textarea id="goals" placeholder="Short-term and long-term goals..."></textarea></div>
+      </div>
+
+      <!-- 03 MOVEMENT SCREEN -->
+      <div class="sec-block" id="sec-screen">
+        <div class="sec-hdr"><div class="sec-num">03</div><div><div class="sec-title">MOVEMENT SCREEN</div><div class="sec-sub">Skill — Mobility &amp; Stability Assessment</div></div></div>
+        <div class="tcard skill">
+          <div class="tcard-title">Movement Screen</div>
+          <div class="tcard-sub">Follow movement screen flow sheet · Note mobility and stability deficits</div>
+          <div class="g2">
+            <div class="fgrp">
+              <label class="flabel">Overall Screen Result</label>
+              <div class="rbgroup" id="screen-group">
+                <div class="rb sel" onclick="selRb('screen-group','screen-result',this,'pass')">Pass</div>
+                <div class="rb" onclick="selRb('screen-group','screen-result',this,'flag')">Flags Present</div>
+                <div class="rb" onclick="selRb('screen-group','screen-result',this,'fail')">Significant Deficits</div>
+              </div>
+              <input type="hidden" id="screen-result" value="pass"/>
+            </div>
+          </div>
+          <div class="g2" style="margin-top:14px">
+            <div class="fgrp"><label class="flabel">Mobility Deficits Noted</label><textarea id="screen-mobility" placeholder="e.g. Limited ankle DF, hip IR restricted R side..."></textarea></div>
+            <div class="fgrp"><label class="flabel">Stability Deficits Noted</label><textarea id="screen-stability" placeholder="e.g. Valgus collapse SL squat, poor lumbopelvic control..."></textarea></div>
+          </div>
+          <div class="fgrp"><label class="flabel">Movement Screen Notes</label><input type="text" id="screen-notes" placeholder="Priority drills, warm-up corrections..."/></div>
+        </div>
+      </div>
+
+      <!-- 04 IMTP -->
+      <div class="sec-block" id="sec-imtp">
+        <div class="sec-hdr"><div class="sec-num">04</div><div><div class="sec-title">ISOMETRIC MID-THIGH PULL</div><div class="sec-sub">Strength — Peak Force &amp; RFD</div></div></div>
+        <div class="tcard str">
+          <div class="tcard-title">IMTP</div>
+          <div class="tcard-sub">Force plate · Bar at mid-thigh · Knee 125–140° · Hip 140–145° · Straps recommended</div>
+          <button class="norm-btn" onclick="toggleNorm('imtp-norm',this)">&#128202; Normative Data</button>
+          <div class="norm-wrap" id="imtp-norm">
+            <div class="norm-label">Male — Peak Force (N)</div>
+            <table class="ntbl"><tr><th>Age</th><th>10th</th><th>25th</th><th>50th</th><th>75th</th><th>90th</th></tr>
+              <tr><td>&lt;18</td><td>1308</td><td>1708</td><td>2156</td><td>2705</td><td>3336</td></tr>
+              <tr><td>18-25</td><td>1844</td><td>2178</td><td>2576</td><td>3086</td><td>3747</td></tr>
+              <tr><td>26-30</td><td>1975</td><td>2310</td><td>2744</td><td>3212</td><td>3768</td></tr>
+              <tr><td>31-35</td><td>1881</td><td>2216</td><td>2623</td><td>3090</td><td>3656</td></tr>
+              <tr><td>36-40</td><td>1933</td><td>2261</td><td>2623</td><td>3090</td><td>3656</td></tr>
+              <tr><td>41-50</td><td>1800</td><td>2099</td><td>2479</td><td>2852</td><td>3346</td></tr>
+              <tr><td>51-60</td><td>1834</td><td>2100</td><td>2399</td><td>2784</td><td>3146</td></tr>
+            </table>
+            <div class="norm-label" style="margin-top:9px">Female — Peak Force (N)</div>
+            <table class="ntbl"><tr><th>Age</th><th>10th</th><th>25th</th><th>50th</th><th>75th</th><th>90th</th></tr>
+              <tr><td>&lt;18</td><td>1176</td><td>1394</td><td>1722</td><td>2259</td><td>3068</td></tr>
+              <tr><td>18-25</td><td>1384</td><td>1573</td><td>1824</td><td>2159</td><td>2567</td></tr>
+              <tr><td>26-30</td><td>1328</td><td>1540</td><td>1830</td><td>2181</td><td>2544</td></tr>
+              <tr><td>31-35</td><td>1402</td><td>1590</td><td>1872</td><td>2192</td><td>2557</td></tr>
+              <tr><td>36-40</td><td>1298</td><td>1503</td><td>1757</td><td>2080</td><td>2510</td></tr>
+              <tr><td>41-50</td><td>1230</td><td>1411</td><td>1675</td><td>1935</td><td>2227</td></tr>
+              <tr><td>51-60</td><td>1221</td><td>1361</td><td>1569</td><td>1813</td><td>2063</td></tr>
+            </table>
+          </div>
+          <div class="g3">
+            <div class="fgrp"><label class="flabel">Peak Force T1 (N)</label><input type="number" id="imtp-t1" placeholder="N"/></div>
+            <div class="fgrp"><label class="flabel">Peak Force T2 (N)</label><input type="number" id="imtp-t2" placeholder="N"/></div>
+            <div class="fgrp"><label class="flabel">Peak Force T3 (N)</label><input type="number" id="imtp-t3" placeholder="N"/></div>
+            <div class="fgrp"><label class="flabel">RFD 0–50ms (N/s)</label><input type="number" id="imtp-rfd" placeholder="N/s"/></div>
+            <div class="fgrp"><label class="flabel">Relative Force (N/kg)</label><input type="number" id="imtp-nkg" placeholder="N/kg" step="0.01"/></div>
+          </div>
+          <div class="fgrp"><label class="flabel">Notes</label><input type="text" id="imtp-notes" placeholder="Technique, flags..."/></div>
+        </div>
+      </div>
+
+      <!-- 05 GRIP -->
+      <div class="sec-block" id="sec-grip">
+        <div class="sec-hdr"><div class="sec-num">05</div><div><div class="sec-title">GRIP STRENGTH</div><div class="sec-sub">Strength — Dominant vs Non-Dominant</div></div></div>
+        <div class="tcard str">
+          <div class="tcard-title">Grip Strength</div>
+          <div class="tcard-sub">Seated, abd 0°, elbow 90°, neutral wrist · 3 squeezes · 30s rest · Norm M: .45–.55 lb/BW · F: .30–.40 lb/BW</div>
+          <div class="g4">
+            <div class="fgrp"><label class="flabel">Left T1 (lbs)</label><input type="number" id="grip-lt1" placeholder="lbs" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Left T2 (lbs)</label><input type="number" id="grip-lt2" placeholder="lbs" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Left T3 (lbs)</label><input type="number" id="grip-lt3" placeholder="lbs" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Left Best (lbs)</label><input type="number" id="grip-l-best" placeholder="lbs" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Right T1 (lbs)</label><input type="number" id="grip-rt1" placeholder="lbs" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Right T2 (lbs)</label><input type="number" id="grip-rt2" placeholder="lbs" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Right T3 (lbs)</label><input type="number" id="grip-rt3" placeholder="lbs" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Right Best (lbs)</label><input type="number" id="grip-r-best" placeholder="lbs" step="0.1"/></div>
+          </div>
+          <div class="fgrp">
+            <label class="flabel">Dominant Hand</label>
+            <div class="rbgroup" id="dom-group">
+              <div class="rb sel" onclick="selRb('dom-group','dominant-hand',this,'right')">Right</div>
+              <div class="rb" onclick="selRb('dom-group','dominant-hand',this,'left')">Left</div>
+            </div>
+            <input type="hidden" id="dominant-hand" value="right"/>
+          </div>
+          <div class="fgrp"><label class="flabel">Notes</label><input type="text" id="grip-notes" placeholder="Pain, asymmetry..."/></div>
+        </div>
+      </div>
+
+      <!-- 06 BARBELL LIFTS -->
+      <div class="sec-block" id="sec-lifts">
+        <div class="sec-hdr"><div class="sec-num">06</div><div><div class="sec-title">BARBELL LIFTS — 1RM</div><div class="sec-sub">Strength — Back Squat · Bench Press · Deadlift</div></div></div>
+        <div class="tcard str">
+          <div class="tcard-title">1RM Testing Protocol</div>
+          <div class="tcard-sub">40–60% × 5–10 reps → 60–80% × 3–5 → 85–90% × 1 → +5–10% until failure · 2–4 min rest between max attempts</div>
+          <button class="norm-btn" onclick="toggleNorm('lift-norm',this)">&#128202; Strength Norms (BW Ratio)</button>
+          <div class="norm-wrap" id="lift-norm">
+            <table class="ntbl">
+              <tr><th>Lift</th><th>Male Target</th><th>Female Target</th></tr>
+              <tr><td>Back Squat</td><td>1.5–2.0× BW</td><td>1.0–1.5× BW</td></tr>
+              <tr><td>Bench Press</td><td>1.0–1.25× BW</td><td>0.65–1.0× BW</td></tr>
+              <tr><td>Deadlift</td><td>1.5–2.0× BW</td><td>1.25–1.8× BW</td></tr>
+            </table>
+          </div>
+          <div class="g3">
+            <div class="fgrp"><label class="flabel">Back Squat 1RM (lbs)</label><input type="number" id="squat-1rm" placeholder="lbs"/></div>
+            <div class="fgrp"><label class="flabel">Bench Press 1RM (lbs)</label><input type="number" id="bench-1rm" placeholder="lbs"/></div>
+            <div class="fgrp"><label class="flabel">Deadlift 1RM (lbs)</label><input type="number" id="dead-1rm" placeholder="lbs"/></div>
+          </div>
+          <div class="fgrp"><label class="flabel">Technique / Form Notes</label><textarea id="lift-notes" placeholder="Bar path, depth, bracing, spotters used..."></textarea></div>
+        </div>
+      </div>
+
+      <!-- 07 CMJ -->
+      <div class="sec-block" id="sec-cmj">
+        <div class="sec-hdr"><div class="sec-num">07</div><div><div class="sec-title">COUNTERMOVEMENT JUMP</div><div class="sec-sub">Power — Jump Height, Peak Power, RSI-Mod</div></div></div>
+        <div class="tcard pow">
+          <div class="tcard-title">CMJ &amp; Single Leg Jump Protocol</div>
+          <div class="tcard-sub">Hands on hips, force plate · 3 maximal jumps · "Jump as high and fast as possible"</div>
+          <button class="norm-btn" onclick="toggleNorm('cmj-norm',this)">&#128202; RSI-mod Norms</button>
+          <div class="norm-wrap" id="cmj-norm">
+            <table class="ntbl"><tr><th>Population</th><th>RSI-mod (m/s)</th><th>Interpretation</th></tr>
+              <tr><td>Untrained / Rehab</td><td>0.3–0.5</td><td>Below Average</td></tr>
+              <tr><td>Recreational Athletes</td><td>0.5–0.7</td><td>Moderate</td></tr>
+              <tr><td>Trained Collegiate</td><td>0.7–0.9</td><td>Good</td></tr>
+              <tr><td>Elite / Pro Athletes</td><td>0.9–1.2+</td><td>Excellent</td></tr>
+              <tr><td>Top Sprinters / Jumpers</td><td>1.2–1.5+</td><td>Exceptional</td></tr>
+            </table>
+          </div>
+          <div class="g3">
+            <div class="fgrp"><label class="flabel">Jump Height T1 (cm)</label><input type="number" id="cmj-jh1" placeholder="cm" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Jump Height T2 (cm)</label><input type="number" id="cmj-jh2" placeholder="cm" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Jump Height T3 (cm)</label><input type="number" id="cmj-jh3" placeholder="cm" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Peak Power T1 (W/kg)</label><input type="number" id="cmj-pp1" placeholder="W/kg" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Peak Power T2 (W/kg)</label><input type="number" id="cmj-pp2" placeholder="W/kg" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Peak Power T3 (W/kg)</label><input type="number" id="cmj-pp3" placeholder="W/kg" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Ecc Braking Impulse (N·s)</label><input type="number" id="cmj-ebi" placeholder="N·s" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">RSI-Mod (m/s)</label><input type="number" id="cmj-rsi" placeholder="m/s" step="0.01"/></div>
+            <div class="fgrp"><label class="flabel">CoV (%)</label><input type="number" id="cmj-cov" placeholder="%" step="0.1"/></div>
+          </div>
+          <div class="tcard-title" style="margin-top:14px">Single Leg CMJ</div>
+          <div class="g4">
+            <div class="fgrp"><label class="flabel">Left Jump Ht (cm)</label><input type="number" id="slcmj-l" placeholder="cm" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Right Jump Ht (cm)</label><input type="number" id="slcmj-r" placeholder="cm" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Left Peak Power (W/kg)</label><input type="number" id="slcmj-pp-l" placeholder="W/kg" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Right Peak Power (W/kg)</label><input type="number" id="slcmj-pp-r" placeholder="W/kg" step="0.1"/></div>
+          </div>
+          <div class="fgrp"><label class="flabel">Notes</label><input type="text" id="cmj-notes" placeholder="Technique, arm swing, asymmetry..."/></div>
+        </div>
+      </div>
+
+      <!-- 08 DROP JUMP -->
+      <div class="sec-block" id="sec-dj">
+        <div class="sec-hdr"><div class="sec-num">08</div><div><div class="sec-title">DROP JUMP</div><div class="sec-sub">Power — RSI, Contact Time (DBL &amp; SL)</div></div></div>
+        <div class="tcard pow">
+          <div class="tcard-title">Drop Jump (DBL &amp; SL)</div>
+          <div class="tcard-sub">Step off 20–40 cm box · "Spend little time on the ground, jump high"</div>
+          <button class="norm-btn" onclick="toggleNorm('dj-norm',this)">&#128202; DJ Norms</button>
+          <div class="norm-wrap" id="dj-norm">
+            <div class="norm-label">Double Leg DJ 30cm</div>
+            <table class="ntbl"><tr><th>Percentile</th><th>Jump Ht</th><th>Peak Power/BW</th><th>Contact Time</th><th>RSI</th></tr>
+              <tr><td>10th</td><td>27.5 cm</td><td>105.2 W/kg</td><td>0.56 s</td><td>1.0</td></tr>
+              <tr><td>25th</td><td>36.3 cm</td><td>126.3 W/kg</td><td>0.47 s</td><td>1.4</td></tr>
+              <tr><td>50th</td><td>44.9 cm</td><td>149.4 W/kg</td><td>0.35 s</td><td>1.9</td></tr>
+              <tr><td>75th</td><td>53.3 cm</td><td>176.1 W/kg</td><td>0.27 s</td><td>2.5</td></tr>
+              <tr><td>90th</td><td>60.2 cm</td><td>201 W/kg</td><td>0.23 s</td><td>3.0</td></tr>
+            </table>
+            <div class="norm-label" style="margin-top:8px">SL DJ 20cm — LSI &ge;90%</div>
+            <table class="ntbl"><tr><th>Jump Ht</th><th>Contact Time</th><th>RSI</th><th>Level</th></tr>
+              <tr><td>13 cm</td><td>&lt;0.32 s</td><td>&gt;0.4</td><td>Low</td></tr>
+              <tr><td>15.5 cm</td><td>0.28 s</td><td>0.55</td><td>Average</td></tr>
+              <tr><td>22 cm</td><td>0.22 s</td><td>0.75</td><td>High</td></tr>
+            </table>
+          </div>
+          <div class="g4">
+            <div class="fgrp"><label class="flabel">DBL Jump Ht (cm)</label><input type="number" id="dj-dbl-jh" placeholder="cm" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">DBL Contact Time (s)</label><input type="number" id="dj-dbl-ct" placeholder="s" step="0.001"/></div>
+            <div class="fgrp"><label class="flabel">DBL Peak Power (W/kg)</label><input type="number" id="dj-dbl-pp" placeholder="W/kg" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">DBL RSI</label><input type="number" id="dj-dbl-rsi" placeholder="RSI" step="0.01"/></div>
+          </div>
+          <div class="tcard-title" style="margin-top:14px">Single Leg Drop Jump (20 cm)</div>
+          <div class="g4">
+            <div class="fgrp"><label class="flabel">Left Jump Ht (cm)</label><input type="number" id="dj-sl-jh-l" placeholder="cm" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Right Jump Ht (cm)</label><input type="number" id="dj-sl-jh-r" placeholder="cm" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Left Contact Time (s)</label><input type="number" id="dj-sl-ct-l" placeholder="s" step="0.001"/></div>
+            <div class="fgrp"><label class="flabel">Right Contact Time (s)</label><input type="number" id="dj-sl-ct-r" placeholder="s" step="0.001"/></div>
+            <div class="fgrp"><label class="flabel">Left RSI</label><input type="number" id="dj-sl-rsi-l" placeholder="RSI" step="0.01"/></div>
+            <div class="fgrp"><label class="flabel">Right RSI</label><input type="number" id="dj-sl-rsi-r" placeholder="RSI" step="0.01"/></div>
+          </div>
+          <div class="fgrp"><label class="flabel">Notes</label><input type="text" id="dj-notes" placeholder="Landing mechanics, valgus..."/></div>
+        </div>
+      </div>
+
+      <!-- 09 SPEED — 40-YARD DASH -->
+      <div class="sec-block" id="sec-speed">
+        <div class="sec-hdr"><div class="sec-num">09</div><div><div class="sec-title">40-YARD DASH</div><div class="sec-sub">Speed — Linear Sprint Time</div></div></div>
+        <div class="tcard spd">
+          <div class="tcard-title">40-Yard Dash</div>
+          <div class="tcard-sub">Static 2-point stance · Front foot 2–6 in behind line · Time starts on first movement</div>
+          <button class="norm-btn" onclick="toggleNorm('dash-norm',this)">&#128202; 40-Yard Dash Norms</button>
+          <div class="norm-wrap" id="dash-norm">
+            <table class="ntbl"><tr><th>Time (s)</th><th>Population</th><th>Interpretation</th></tr>
+              <tr><td>&lt;4.50</td><td>NFL-level sprinters</td><td>Elite</td></tr>
+              <tr><td>4.50–4.69</td><td>High-level collegiate</td><td>Elite / High Level</td></tr>
+              <tr><td>4.70–4.89</td><td>Competitive HS athletes</td><td>Above Average</td></tr>
+              <tr><td>4.90–5.09</td><td>Above avg recreational</td><td>Above Average</td></tr>
+              <tr><td>5.10–5.39</td><td>Active adults / team sport</td><td>Average</td></tr>
+              <tr><td>5.40–5.79</td><td>Moderate speed</td><td>Average</td></tr>
+              <tr><td>5.80–6.50+</td><td>Non-athletes</td><td>Below Average</td></tr>
+            </table>
+          </div>
+          <div class="g3">
+            <div class="fgrp"><label class="flabel">Trial 1 (s)</label><input type="number" id="dash-t1" placeholder="s" step="0.01"/></div>
+            <div class="fgrp"><label class="flabel">Trial 2 (s)</label><input type="number" id="dash-t2" placeholder="s" step="0.01"/></div>
+            <div class="fgrp"><label class="flabel">Best Time (s)</label><input type="number" id="dash-best" placeholder="s" step="0.01"/></div>
+          </div>
+          <div class="fgrp"><label class="flabel">Notes</label><input type="text" id="dash-notes" placeholder="Timing method, conditions, start position..."/></div>
+        </div>
+      </div>
+
+      <!-- 10 BODY COMPOSITION -->
+      <div class="sec-block" id="sec-bodycomp">
+        <div class="sec-hdr"><div class="sec-num">10</div><div><div class="sec-title">BODY COMPOSITION</div><div class="sec-sub">Hypertrophy — Body Fat % · FFM · FFMI</div></div></div>
+        <div class="tcard hyp">
+          <div class="tcard-title">Body Composition</div>
+          <div class="tcard-sub">Fasted 3–4 hrs · No exercise 12 hrs · No caffeine/alcohol 12 hrs · Normal hydration · DEXA / InBody</div>
+          <div class="g3">
+            <div class="fgrp"><label class="flabel">Body Fat %</label><input type="number" id="bf-pct" placeholder="%" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Fat-Free Mass (lbs)</label><input type="number" id="ffm-lbs" placeholder="lbs" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Fat Mass (lbs)</label><input type="number" id="fm-lbs" placeholder="lbs" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">FFM (kg)</label><input type="number" id="ffm-kg" placeholder="kg" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Height (m)</label><input type="number" id="height-m" placeholder="m" step="0.01"/></div>
+            <div class="fgrp"><label class="flabel">FFMI (auto-calc or enter)</label><input type="number" id="ffmi" placeholder="FFM kg / ht²" step="0.1"/></div>
+          </div>
+          <div class="fgrp"><label class="flabel">Testing Method</label><input type="text" id="bc-method" placeholder="e.g. InBody 770, DEXA scan..."/></div>
+          <div class="fgrp"><label class="flabel">Notes</label><input type="text" id="bc-notes" placeholder="Composition goals, hydration status..."/></div>
+        </div>
+      </div>
+
+      <!-- 11 MUSCULAR ENDURANCE -->
+      <div class="sec-block" id="sec-muscend">
+        <div class="sec-hdr"><div class="sec-num">11</div><div><div class="sec-title">MUSCULAR ENDURANCE</div><div class="sec-sub">Endurance — Push-up · Plank</div></div></div>
+        <div class="tcard end">
+          <div class="tcard-title">Push-up Test</div>
+          <div class="tcard-sub">Hands on floor, knees off · Chest contacts floor each rep · Norm: Male ≥25 reps · Female ≥15 reps</div>
+          <div class="g3">
+            <div class="fgrp"><label class="flabel">Push-up Reps Completed</label><input type="number" id="pushup-reps" placeholder="reps"/></div>
+            <div class="fgrp"><label class="flabel">Notes</label><input type="text" id="pushup-notes" placeholder="Form breakdown point..."/></div>
+          </div>
+        </div>
+        <div class="tcard end" style="margin-top:20px">
+          <div class="tcard-title">Plank Hold</div>
+          <div class="tcard-sub">Elbows on floor, knees off · Monitor low back position · Norm: Elite &gt;6 min · Good 4–6 min · Avg 1–2 min</div>
+          <button class="norm-btn" onclick="toggleNorm('plank-norm',this)">&#128202; Plank Norms</button>
+          <div class="norm-wrap" id="plank-norm">
+            <table class="ntbl"><tr><th>Time</th><th>Level</th><th>Interpretation</th></tr>
+              <tr><td>&gt;6 min</td><td>Elite / Excellent</td><td>Supports high level performance</td></tr>
+              <tr><td>4–6 min</td><td>Very Good</td><td>Strong core endurance for competitive athletes</td></tr>
+              <tr><td>2–4 min</td><td>Above Average</td><td>Good recreational athlete level</td></tr>
+              <tr><td>1–2 min</td><td>Average</td><td>Functional for daily activities</td></tr>
+              <tr><td>30–60 s</td><td>Below Average</td><td>Needs improvement for sports performance</td></tr>
+              <tr><td>15–30 s</td><td>Poor</td><td>Limited core endurance — injury risk</td></tr>
+            </table>
+          </div>
+          <div class="g3">
+            <div class="fgrp"><label class="flabel">Plank Hold Time (s)</label><input type="number" id="plank-time" placeholder="seconds"/></div>
+            <div class="fgrp"><label class="flabel">Rep Max Test (75% 1RM)</label><input type="number" id="rep-max-reps" placeholder="reps at 75% 1RM"/></div>
+            <div class="fgrp"><label class="flabel">Notes</label><input type="text" id="plank-notes" placeholder="Position breakdown, form failure point..."/></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 ANAEROBIC — BOSCO -->
+      <div class="sec-block" id="sec-anaerobic">
+        <div class="sec-hdr"><div class="sec-num">12</div><div><div class="sec-title">ANAEROBIC CAPACITY</div><div class="sec-sub">Bosco Continuous Jump Test (CJ30)</div></div></div>
+        <div class="tcard cond">
+          <div class="tcard-title">Bosco Jump Test — 30 Seconds</div>
+          <div class="tcard-sub">Hands on hips · Squat to 90° · Jump continuously for 30s · Minimize ground contact · "Hop Test Protocol" on VALD</div>
+          <button class="norm-btn" onclick="toggleNorm('bosco-norm',this)">&#128202; Fatigue Index Norms</button>
+          <div class="norm-wrap" id="bosco-norm">
+            <table class="ntbl"><tr><th>Fatigue Index</th><th>Rating</th></tr>
+              <tr><td>&lt;8–10%</td><td>Excellent</td></tr>
+              <tr><td>~10–15%</td><td>Good</td></tr>
+              <tr><td>~15–25%</td><td>Moderate</td></tr>
+              <tr><td>&gt;25–30%</td><td>Poor / High Fatigue</td></tr>
+            </table>
+            <div class="norm-label" style="margin-top:8px">FI = (Fmax – Fmin) / Fmax × 100</div>
+          </div>
+          <div class="g4">
+            <div class="fgrp"><label class="flabel">Peak Force Max (N)</label><input type="number" id="bosco-fmax" placeholder="N"/></div>
+            <div class="fgrp"><label class="flabel">Peak Force Min (N)</label><input type="number" id="bosco-fmin" placeholder="N"/></div>
+            <div class="fgrp"><label class="flabel">Fatigue Index (%) (auto)</label><input type="number" id="bosco-fi" placeholder="%" step="0.1"/></div>
+            <div class="fgrp"><label class="flabel">Avg Jump Height (cm)</label><input type="number" id="bosco-avgjh" placeholder="cm" step="0.1"/></div>
+          </div>
+          <div class="fgrp"><label class="flabel">Notes</label><input type="text" id="bosco-notes" placeholder="Fatigue pattern, form breakdown..."/></div>
+        </div>
+      </div>
+
+      <!-- 13 AEROBIC — COOPER -->
+      <div class="sec-block" id="sec-aerobic">
+        <div class="sec-hdr"><div class="sec-num">13</div><div><div class="sec-title">AEROBIC CAPACITY</div><div class="sec-sub">Cooper 12-Minute Run Test</div></div></div>
+        <div class="tcard cond">
+          <div class="tcard-title">Cooper Test — 12-Minute Run</div>
+          <div class="tcard-sub">400m track · 3–4 min easy jog warm-up · Cover as much distance as possible in 12 minutes · VO₂max: M ≥55 · F ≥50</div>
+          <div class="g3">
+            <div class="fgrp"><label class="flabel">Distance Covered (meters)</label><input type="number" id="cooper-dist-m" placeholder="meters"/></div>
+            <div class="fgrp"><label class="flabel">Distance Covered (miles)</label><input type="number" id="cooper-dist-mi" placeholder="miles" step="0.01"/></div>
+            <div class="fgrp"><label class="flabel">Estimated VO₂max (ml/kg/min)</label><input type="number" id="cooper-vo2" placeholder="ml/kg/min" step="0.1"/></div>
+          </div>
+          <div class="fgrp"><label class="flabel">Notes</label><input type="text" id="cooper-notes" placeholder="Pacing, conditions, HR at finish..."/></div>
+        </div>
+      </div>
+
+      <!-- 14 ASSESSMENT & PLAN -->
+      <div class="sec-block" id="sec-plan">
+        <div class="sec-hdr"><div class="sec-num">14</div><div><div class="sec-title">ASSESSMENT &amp; PLAN</div><div class="sec-sub">Clinical Interpretation · Programming · Periodization</div></div></div>
+        <div class="fgrp"><label class="flabel">Overall Assessment Summary</label><textarea id="assess-summary" placeholder="Key findings, dominant deficits, athlete profile..."></textarea></div>
+        <div class="fgrp">
+          <label class="flabel">Primary Deficits Identified</label>
+          <div class="rbgroup" id="deficit-chips" style="gap:8px">
+            <div class="rb" onclick="this.classList.toggle('sel')">Mobility Deficit</div>
+            <div class="rb" onclick="this.classList.toggle('sel')">Stability Deficit</div>
+            <div class="rb" onclick="this.classList.toggle('sel')">Strength Deficit</div>
+            <div class="rb" onclick="this.classList.toggle('sel')">Power Deficit</div>
+            <div class="rb" onclick="this.classList.toggle('sel')">Unilateral Deficit</div>
+            <div class="rb" onclick="this.classList.toggle('sel')">Jump Inconsistency</div>
+            <div class="rb" onclick="this.classList.toggle('sel')">Body Composition</div>
+            <div class="rb" onclick="this.classList.toggle('sel')">Anaerobic Capacity</div>
+            <div class="rb" onclick="this.classList.toggle('sel')">Aerobic Capacity</div>
+            <div class="rb" onclick="this.classList.toggle('sel')">Muscular Endurance</div>
+          </div>
+        </div>
+        <div class="fgrp"><label class="flabel">Macrocycle Focus (6–12 months)</label><textarea id="macrocycle" placeholder="Big-picture goal, primary training qualities to develop..."></textarea></div>
+        <div class="fgrp"><label class="flabel">Current Mesocycle / Block</label><textarea id="mesocycle" placeholder="Current block type (hypertrophy, max strength, power...), duration, priority..."></textarea></div>
+        <div class="fgrp"><label class="flabel">Microcycle Notes (4-week plan)</label><textarea id="microcycle" placeholder="Exercise selection, intensity (progress 3%/wk), volume (progress 5–10%/wk, deload every 8 wks at 50%)..."></textarea></div>
+        <div class="fgrp"><label class="flabel">Return-to-Play / Clearance Notes</label><textarea id="rtp-notes" placeholder="LSI thresholds met/unmet, clearance status, precautions..."></textarea></div>
+        <div class="fgrp"><label class="flabel">Re-Assessment Timeline</label><input type="text" id="retest-date" placeholder="e.g. 6 weeks, end of block, next season..."/></div>
+      </div>
+
+      <div style="padding:16px 0 56px;display:flex;justify-content:flex-end">
+        <button class="btn-primary" style="font-size:18px;padding:13px 38px" onclick="generateReport()">Generate Report &#8594;</button>
+      </div>
+
+    </div><!-- /form-page inner -->
+    </div><!-- /form-page -->
+
+    <!-- ══ REPORT PAGE ══ -->
+    <div class="page" id="report-page">
+      <div id="report-empty" class="empty-rpt">
+        <div class="empty-ico">&#128203;</div>
+        <div class="empty-ttl">NO REPORT YET</div>
+        <div class="empty-sub">Fill in the assessment form and click "Generate Report" to build a comprehensive S&amp;C report.</div>
+      </div>
+      <div id="report-content" style="display:none">
+        <div class="rpt-bar">
+          <div class="rpt-bar-title">S&amp;C ASSESSMENT REPORT</div>
+          <div style="display:flex;gap:10px">
+            <button class="btn-secondary" onclick="window.print()">&#128424; Print / PDF</button>
+            <button class="btn-primary" onclick="showPage('form-page',document.querySelectorAll('.nav-pill')[0])">&#8592; Edit Form</button>
+          </div>
+        </div>
+        <div class="rpt-body" id="rpt-body"></div>
+      </div>
+    </div>
+
+  </main>
+</div><!-- /shell -->
+
+<script src="app.js"></script>
+</body>
+</html>
